@@ -1,0 +1,9 @@
+node_modules/
+target/
+bin/
+obj/
+venv/
+.venv/
+__pycache__/
+.env
+*.pem
