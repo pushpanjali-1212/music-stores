@@ -1,0 +1,51 @@
+# Databases
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: redis
+  namespace: music-store
+spec:
+  serviceName: redis
+  replicas: 1
+  selector:
+    matchLabels: {app: redis}
+  template:
+    metadata:
+      labels: {app: redis}
+    spec:
+      terminationGracePeriodSeconds: 60
+      containers:
+      - name: redis
+        image: redis:16-alpine
+        args: ["--appendonly","yes"]
+        ports:
+          - containerPort: 6379
+        resources:
+          requests: {cpu: 250m, memory: 512Mi}
+          limits: {memory: 1Gi}
+          startupProbe:
+          exec: {command: ["redis-cli", "ping"]}
+          periodSeconds: 5
+          failureThreshold: 30
+        readinessProbe:
+          exec: {command: ["redis-cli", "ping"]}
+          periodSeconds: 10
+        livenessProbe:
+          exec: {command: ["redis-cli", "ping"]}
+          periodSeconds: 20
+          timeoutSeconds: 5
+        volumeMounts:
+        - {name: data, mountPath: /data}
+  volumeClaimTemplates:
+  - metadata:
+      name: data
+    spec:
+      accessModes: [ReadWriteOnce]
+      storageClassName: gp3-retain
+      resources:
+        requests:
+          storage: 2Gi
+
+
+
+      

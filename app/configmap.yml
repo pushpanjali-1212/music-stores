@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: musicstore-config
+  namespace: music-store
+data:
+  POSTGRES_HOST: postgres
+  POSTGRES_DB: musicdb
+  SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/musicdb
+
